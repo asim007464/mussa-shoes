@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="StrideLab — performance and lifestyle shoes. Design your own sneaker, shop running, lifestyle, basketball and hiking footwear."
+    />
+    <title>StrideLab | Shoes for Every Step</title>
+    <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/pages.css" />
+    <script>
+      /* Apply the saved or system theme before first paint to avoid a flash */
+      (function () {
+        var theme;
+        try {
+          theme = JSON.parse(localStorage.getItem("stridelab-theme"));
+        } catch (e) {}
+        if (!theme)
+          theme = window.matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light";
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <div class="announce" role="note">
+      Free UK delivery on orders over £50 &nbsp;·&nbsp; 30-day free returns
+    </div>
+
+    <!-- ===== Header ===== -->
+    <header class="header" id="header">
+      <div class="container header__inner">
+        <a class="logo" href="#home" aria-label="StrideLab home"
+          >Mussa<span> Shoes</span></a
+        >
+
+        <nav class="nav" id="nav" aria-label="Main navigation">
+          <ul>
+            <li><a href="#home" class="nav__link is-active">Home</a></li>
+            <li><a href="#categories" class="nav__link">Categories</a></li>
+            <li><a href="#shop" class="nav__link">Shop</a></li>
+            <li><a href="#deals" class="nav__link">Deals</a></li>
+            <li><a href="#reviews" class="nav__link">Reviews</a></li>
+            <li><a href="cart.html" class="nav__link">Bag</a></li>
+          </ul>
+        </nav>
+
+        <div class="header__actions">
+          <label class="search" for="search">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" />
+            </svg>
+            <span class="sr-only">Search shoes</span>
+            <input
+              type="search"
+              id="search"
+              placeholder="Search shoes…"
+              autocomplete="off"
+            />
+          </label>
+
+          <button
+            class="icon-btn"
+            id="themeToggle"
+            aria-label="Switch to dark mode"
+          >
+            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"
+              />
+            </svg>
+          </button>
+
+          <button class="icon-btn" id="wishlistBtn" aria-label="Show wishlist">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M12 21s-7.5-4.6-9.5-9.3C1.1 8.3 3.3 4.5 7 4.5c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.7 0 5.9 3.8 4.5 7.2C19.5 16.4 12 21 12 21z"
+              />
+            </svg>
+            <span class="badge" id="wishCount">0</span>
+          </button>
+
+          <button
+            class="icon-btn"
+            id="cartBtn"
+            aria-label="Open shopping bag"
+            aria-controls="cartDrawer"
+            aria-expanded="false"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M5 8h14l-1.2 11.1a2 2 0 0 1-2 1.9H8.2a2 2 0 0 1-2-1.9L5 8z"
+              />
+              <path d="M9 8V6a3 3 0 0 1 6 0v2" />
+            </svg>
+            <span class="badge" id="cartCount">0</span>
+          </button>
+
+          <button
+            class="icon-btn menu-toggle"
+            id="menuToggle"
+            aria-label="Open menu"
+            aria-controls="nav"
+            aria-expanded="false"
+          >
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- ===== Hero + live shoe customiser ===== -->
+      <section class="hero" id="home">
+        <div class="container hero__grid">
+          <div class="hero__content reveal">
+            <span class="eyebrow">New season · 2026 collection</span>
+            <h1>
+              Step into <span class="rotating" id="rotatingWord">comfort</span>
+            </h1>
+            <p class="hero__lead">
+              Running, lifestyle, court and trail shoes for every step you take.
+              You can also design your own pair live, right here on the page.
+            </p>
+            <div class="hero__cta">
+              <a href="#shop" class="btn btn--primary">Shop the collection</a>
+              <a href="#customise" class="btn btn--ghost">Design your own</a>
+            </div>
+            <ul class="hero__stats">
+              <li><strong data-count="120">0</strong><span>+ styles</span></li>
+              <li>
+                <strong data-count="50">0</strong><span>k happy customers</span>
+              </li>
+              <li>
+                <strong data-count="4.8" data-decimals="1">0</strong
+                ><span>average rating</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="hero__visual reveal" id="customise">
+            <div class="hero__blob" id="heroBlob" aria-hidden="true"></div>
+            <div class="shoe-stage" id="shoeStage">
+              <div class="shoe-float" id="heroShoe"></div>
+            </div>
+
+            <div class="customiser" aria-label="Shoe customiser">
+              <div class="customiser__head">
+                <h2 class="customiser__title">Customise your pair</h2>
+                <button class="link-btn" id="randomise" type="button">
+                  Surprise me
+                </button>
+              </div>
+              <div
+                class="customiser__tabs"
+                role="tablist"
+                aria-label="Shoe part"
+              >
+                <button
+                  role="tab"
+                  class="tab is-active"
+                  aria-selected="true"
+                  data-part="upper"
+                >
+                  Upper
+                </button>
+                <button
+                  role="tab"
+                  class="tab"
+                  aria-selected="false"
+                  data-part="accent"
+                >
+                  Accent
+                </button>
+                <button
+                  role="tab"
+                  class="tab"
+                  aria-selected="false"
+                  data-part="sole"
+                >
+                  Sole
+                </button>
+                <button
+                  role="tab"
+                  class="tab"
+                  aria-selected="false"
+                  data-part="laces"
+                >
+                  Laces
+                </button>
+              </div>
+              <div
+                class="swatches"
+                id="swatches"
+                role="radiogroup"
+                aria-label="Colour"
+              ></div>
+              <div class="customiser__footer">
+                <label class="size-select">
+                  <span class="sr-only">Size</span>
+                  <select id="customSize">
+                    <option value="">Size (UK)</option>
+                  </select>
+                </label>
+                <span class="price" id="customPrice">£99.00</span>
+                <button
+                  class="btn btn--primary btn--sm"
+                  id="addCustom"
+                  type="button"
+                >
+                  Add to bag
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Benefits strip ===== -->
+      <!-- <section class="perks" aria-label="Why shop with us">
+      <div class="container perks__grid">
+        <div class="perk reveal">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>
+          <div><strong>Free delivery</strong><span>On orders over £50</span></div>
+        </div>
+        <div class="perk reveal">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.6"/><path d="M4 4v4h4"/></svg>
+          <div><strong>30-day returns</strong><span>No questions asked</span></div>
+        </div>
+        <div class="perk reveal">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>
+          <div><strong>Secure checkout</strong><span>Encrypted payments</span></div>
+        </div>
+        <div class="perk reveal">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.7 1.5 6.8L12 17l-6.1 3.5 1.5-6.8L2.2 9l6.9-.7z"/></svg>
+          <div><strong>Rated 4.8 / 5</strong><span>From 12,000+ reviews</span></div>
+        </div>
+      </div>
+    </section> -->
+
+      <!-- ===== Categories ===== -->
+      <section class="section" id="categories">
+        <div class="container">
+          <div class="section__head reveal">
+            <span class="eyebrow">Find your fit</span>
+            <h2>Shop by category</h2>
+          </div>
+          <div class="categories" id="categoryGrid"></div>
+        </div>
+      </section>
+
+      <!-- ===== Products ===== -->
+      <section class="section section--alt" id="shop">
+        <div class="container">
+          <div class="section__head section__head--row reveal">
+            <div>
+              <span class="eyebrow">Trending now</span>
+              <h2>Featured shoes</h2>
+            </div>
+            <div class="toolbar">
+              <div
+                class="chips"
+                id="filterChips"
+                role="group"
+                aria-label="Filter by category"
+              ></div>
+              <label class="sort">
+                <span class="sr-only">Sort products</span>
+                <select id="sortSelect">
+                  <option value="featured">Featured</option>
+                  <option value="price-asc">Price: low to high</option>
+                  <option value="price-desc">Price: high to low</option>
+                  <option value="rating">Top rated</option>
+                  <option value="name">Name A–Z</option>
+                </select>
+              </label>
+            </div>
+          </div>
+          <p class="result-count" id="resultCount" aria-live="polite"></p>
+          <div class="product-grid" id="productGrid"></div>
+          <div class="empty-state" id="emptyState" hidden>
+            <p>No shoes match your search.</p>
+            <button
+              class="btn btn--ghost btn--sm"
+              id="clearFilters"
+              type="button"
+            >
+              Clear filters
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Deal of the week ===== -->
+      <section class="section" id="deals">
+        <div class="container">
+          <div class="deal reveal">
+            <div class="deal__content">
+              <span class="eyebrow eyebrow--light">Deal of the week</span>
+              <h2>Summit Trek: <span>£20 off</span></h2>
+              <p>
+                A waterproof trail shoe with a grippy outsole. The offer ends
+                when the timer hits zero.
+              </p>
+              <div class="countdown" id="countdown" aria-live="off">
+                <div><strong data-unit="days">00</strong><span>Days</span></div>
+                <div>
+                  <strong data-unit="hours">00</strong><span>Hours</span>
+                </div>
+                <div>
+                  <strong data-unit="minutes">00</strong><span>Mins</span>
+                </div>
+                <div>
+                  <strong data-unit="seconds">00</strong><span>Secs</span>
+                </div>
+              </div>
+              <button class="btn btn--light" id="dealBtn" type="button">
+                Grab the deal
+              </button>
+            </div>
+            <div class="deal__visual" id="dealShoe"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Testimonials ===== -->
+      <section class="section section--alt" id="reviews">
+        <div class="container">
+          <div class="section__head reveal">
+            <span class="eyebrow">Loved by runners &amp; walkers</span>
+            <h2>What our customers say</h2>
+          </div>
+          <div
+            class="slider reveal"
+            id="slider"
+            aria-roledescription="carousel"
+            aria-label="Customer reviews"
+          >
+            <div class="slider__viewport">
+              <div class="slider__track" id="sliderTrack"></div>
+            </div>
+            <div class="slider__controls">
+              <button
+                class="icon-btn"
+                id="prevSlide"
+                aria-label="Previous review"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m15 6-6 6 6 6" />
+                </svg>
+              </button>
+              <div class="slider__dots" id="sliderDots"></div>
+              <button class="icon-btn" id="nextSlide" aria-label="Next review">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m9 6 6 6-6 6" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Newsletter ===== -->
+      <section class="section">
+        <div class="container">
+          <div class="newsletter reveal">
+            <div>
+              <h2>Get 10% off your first order</h2>
+              <p>
+                Join the StrideLab club for early access to drops and
+                member-only offers.
+              </p>
+            </div>
+            <form class="newsletter__form" id="newsletterForm" novalidate>
+              <label for="email" class="sr-only">Email address</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="you@example.com"
+                required
+              />
+              <button class="btn btn--primary" type="submit">Subscribe</button>
+              <p class="form-msg" id="formMsg" role="status"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===== Footer ===== -->
+    <footer class="footer">
+      <div class="container footer__grid">
+        <div>
+          <a class="logo" href="#home">Mussa<span> Shoes</span></a>
+          <p class="footer__about">
+            Performance and lifestyle shoes designed for every step. A Web
+            Innovations student project.
+          </p>
+        </div>
+        <div>
+          <h3>Shop</h3>
+          <ul>
+            <li><a href="#shop" data-filter-link="running">Running</a></li>
+            <li><a href="#shop" data-filter-link="lifestyle">Lifestyle</a></li>
+            <li>
+              <a href="#shop" data-filter-link="basketball">Basketball</a>
+            </li>
+            <li><a href="#shop" data-filter-link="hiking">Hiking</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Your order</h3>
+          <ul>
+            <li><a href="cart.html">Bag</a></li>
+            <li><a href="cart.html#favourites">Favourites</a></li>
+            <li><a href="checkout.html">Checkout</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Help</h3>
+          <ul>
+            <li>Free delivery over £50</li>
+            <li>Free 30-day returns</li>
+            <li>Secure checkout</li>
+          </ul>
+        </div>
+      </div>
+      <div class="container footer__bottom">
+        <p>&copy; <span id="year"></span> Mussa Shoes. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <!-- ===== Cart drawer ===== -->
+    <div class="overlay" id="overlay" hidden></div>
+    <aside
+      class="drawer"
+      id="cartDrawer"
+      aria-label="Shopping bag"
+      aria-hidden="true"
+      tabindex="-1"
+    >
+      <div class="drawer__head">
+        <h2>Your bag <span id="drawerCount"></span></h2>
+        <button class="icon-btn" id="closeCart" aria-label="Close shopping bag">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 6l12 12M18 6 6 18" />
+          </svg>
+        </button>
+      </div>
+      <div class="shipping-bar">
+        <p id="shippingMsg"></p>
+        <div class="shipping-bar__track">
+          <div class="shipping-bar__fill" id="shippingFill"></div>
+        </div>
+      </div>
+      <ul class="drawer__items" id="cartItems"></ul>
+      <div class="drawer__empty" id="cartEmpty">
+        <p>Your bag is empty.</p>
+        <a href="#shop" class="btn btn--primary btn--sm" id="startShopping"
+          >Start shopping</a
+        >
+      </div>
+      <div class="drawer__foot">
+        <div class="drawer__total">
+          <span>Subtotal</span><strong id="cartSubtotal">£0.00</strong>
+        </div>
+        <a class="btn btn--ghost btn--block" href="cart.html">View bag</a>
+        <button
+          class="btn btn--primary btn--block"
+          id="checkoutBtn"
+          type="button"
+        >
+          Checkout
+        </button>
+      </div>
+    </aside>
+
+    <!-- ===== Quick view ===== -->
+    <dialog class="modal" id="quickView" aria-labelledby="qvName">
+      <button
+        class="icon-btn modal__close"
+        id="closeQuickView"
+        aria-label="Close"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6 6l12 12M18 6 6 18" />
+        </svg>
+      </button>
+      <div class="modal__grid">
+        <div class="modal__visual" id="qvVisual"></div>
+        <div class="modal__info">
+          <span class="eyebrow" id="qvCategory"></span>
+          <h2 id="qvName"></h2>
+          <div class="rating" id="qvRating"></div>
+          <div class="price-row" id="qvPrice"></div>
+          <p id="qvDesc"></p>
+          <a href="product.html" id="qvDetails" class="link-btn">View full details and reviews →</a>
+          <h3 class="opt-label">Colourway: <span id="qvColourName"></span></h3>
+          <div class="colourways" id="qvColourways"></div>
+          <h3 class="opt-label">Size (UK)</h3>
+          <div
+            class="sizes"
+            id="qvSizes"
+            role="radiogroup"
+            aria-label="Size"
+          ></div>
+          <p class="size-error" id="qvSizeError" role="alert"></p>
+          <div class="qv-actions">
+            <div class="qty" aria-label="Quantity">
+              <button type="button" id="qvMinus" aria-label="Decrease quantity">
+                −
+              </button>
+              <span id="qvQty">1</span>
+              <button type="button" id="qvPlus" aria-label="Increase quantity">
+                +
+              </button>
+            </div>
+            <button class="btn btn--primary" id="qvAdd" type="button">
+              Add to bag
+            </button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <div class="toasts" id="toasts" aria-live="polite"></div>
+
+    <script src="js/data.js"></script>
+    <script src="js/shoe.js"></script>
+    <script src="js/store.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>

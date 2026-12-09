@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Your shopping bag at Mussa Shoes.">
+  <title>Bag | Mussa Shoes</title>
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script>
+    (function () {
+      var t; try { t = JSON.parse(localStorage.getItem('stridelab-theme')); } catch (e) {}
+      document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    })();
+  </script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main id="main" class="page">
+    <div class="container">
+      <div class="bag">
+        <section class="bag__main" aria-labelledby="bagTitle">
+          <h1 id="bagTitle" tabindex="-1">Bag</h1>
+
+          <div class="free-bar" id="freeBar">
+            <p id="freeMsg"></p>
+            <div class="free-bar__track"><div class="free-bar__fill" id="freeFill"></div></div>
+          </div>
+
+          <ul class="bag__items" id="bagItems"></ul>
+
+          <div class="bag__empty" id="bagEmpty" hidden>
+            <p>There are no items in your bag.</p>
+            <a class="pill-btn" href="index.html#shop">Shop shoes</a>
+          </div>
+        </section>
+
+        <aside class="bag__summary" aria-labelledby="summaryTitle">
+          <h2 id="summaryTitle">Summary</h2>
+
+          <details class="promo-acc" id="promoAcc">
+            <summary>Do you have a promo code?</summary>
+            <form class="promo-form" id="promoForm" novalidate>
+              <div class="field">
+                <label for="promoCode" class="sr-only">Promo code</label>
+                <div class="promo-form__row">
+                  <input id="promoCode" name="promo" type="text" class="input--upper" maxlength="12" autocomplete="off" placeholder="Promo code">
+                  <button type="submit" class="pill-btn pill-btn--outline">Apply</button>
+                </div>
+                <p class="field-error" data-error-for="promo"></p>
+              </div>
+            </form>
+          </details>
+          <p class="promo-applied" id="promoApplied" hidden></p>
+
+          <dl class="totals">
+            <div><dt>Subtotal</dt><dd id="tSubtotal"></dd></div>
+            <div id="tDiscountRow" hidden><dt>Discount <span id="tPromoName"></span></dt><dd id="tDiscount"></dd></div>
+            <div><dt>Estimated delivery &amp; handling</dt><dd id="tShipping"></dd></div>
+            <div class="totals__grand"><dt>Total</dt><dd id="tTotal"></dd></div>
+          </dl>
+
+          <a class="pill-btn pill-btn--lg pill-btn--block" href="checkout.html" id="checkoutLink">Checkout</a>
+          <p class="bag__secure">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+            Secure checkout. Free 30-day returns.
+          </p>
+        </aside>
+      </div>
+
+      <section class="shelf" id="favourites" aria-labelledby="favTitle">
+        <div class="shelf__head"><h2 id="favTitle">Favourites</h2></div>
+        <p class="muted" id="favEmpty">Items you favourite will appear here. Tap the heart on any product page.</p>
+        <div class="shelf__track" id="favGrid"></div>
+      </section>
+
+      <section class="shelf" aria-labelledby="alsoTitle">
+        <div class="shelf__head">
+          <h2 id="alsoTitle">You might also like</h2>
+          <div class="shelf__arrows">
+            <button type="button" class="round-btn round-btn--grey" data-shelf="alsoGrid" data-dir="-1" aria-label="Scroll left">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <button type="button" class="round-btn round-btn--grey" data-shelf="alsoGrid" data-dir="1" aria-label="Scroll right">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="shelf__track" id="alsoGrid"></div>
+      </section>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/shoe.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/cart.js"></script>
+</body>
+</html>

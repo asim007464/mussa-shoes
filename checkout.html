@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Secure checkout at Mussa Shoes.">
+  <title>Checkout | Mussa Shoes</title>
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script>
+    (function () {
+      var t; try { t = JSON.parse(localStorage.getItem('stridelab-theme')); } catch (e) {}
+      document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    })();
+  </script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main id="main" class="page">
+    <div class="container">
+      <h1 class="checkout__title" id="checkoutTitle">Checkout</h1>
+
+      <!-- Empty bag -->
+      <section class="bag__empty bag__empty--center" id="emptyCheckout" hidden>
+        <p>Your bag is empty. Add some shoes before checking out.</p>
+        <a class="pill-btn" href="index.html#shop">Shop shoes</a>
+      </section>
+
+      <div class="checkout" id="checkoutLayout">
+        <form class="checkout__form" id="checkoutForm" novalidate>
+          <div class="alert alert--error" id="formAlert" role="alert" hidden></div>
+
+          <!-- 1. Delivery -->
+          <section class="co-step is-current" data-panel="1" aria-labelledby="deliveryTitle">
+            <header class="co-step__head">
+              <h2 id="deliveryTitle" tabindex="-1"><span class="co-step__num" aria-hidden="true">1</span> Delivery</h2>
+              <button type="button" class="text-btn text-btn--underline co-step__edit" data-back="1" aria-label="Edit delivery details">Edit</button>
+            </header>
+            <div class="co-step__summary" id="summary1"></div>
+
+            <div class="co-step__body">
+              <p class="form__intro">All fields are required unless marked optional.</p>
+              <div class="form__row">
+                <div class="field">
+                  <label for="firstName">First name</label>
+                  <input id="firstName" name="firstName" type="text" autocomplete="given-name" maxlength="40">
+                  <p class="field-error" data-error-for="firstName"></p>
+                </div>
+                <div class="field">
+                  <label for="lastName">Last name</label>
+                  <input id="lastName" name="lastName" type="text" autocomplete="family-name" maxlength="40">
+                  <p class="field-error" data-error-for="lastName"></p>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="address1">Address line 1</label>
+                <input id="address1" name="address1" type="text" autocomplete="address-line1" maxlength="80">
+                <p class="field-error" data-error-for="address1"></p>
+              </div>
+              <div class="field">
+                <label for="address2">Address line 2 <span class="optional">(optional)</span></label>
+                <input id="address2" name="address2" type="text" autocomplete="address-line2" maxlength="80">
+                <p class="field-error" data-error-for="address2"></p>
+              </div>
+
+              <div class="form__row">
+                <div class="field">
+                  <label for="city">Town or city</label>
+                  <input id="city" name="city" type="text" autocomplete="address-level2" maxlength="50">
+                  <p class="field-error" data-error-for="city"></p>
+                </div>
+                <div class="field">
+                  <label for="postcode">Postcode</label>
+                  <input id="postcode" name="postcode" type="text" autocomplete="postal-code" maxlength="8" class="input--upper">
+                  <p class="field-error" data-error-for="postcode"></p>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="country">Country</label>
+                <select id="country" name="country" autocomplete="country-name">
+                  <option value="">Select a country</option>
+                  <option value="United Kingdom" selected>United Kingdom</option>
+                  <option value="Ireland">Ireland (not available yet)</option>
+                </select>
+                <p class="field-error" data-error-for="country"></p>
+              </div>
+
+              <div class="form__row">
+                <div class="field">
+                  <label for="coEmail">Email</label>
+                  <input id="coEmail" name="email" type="email" autocomplete="email" aria-describedby="emailHint">
+                  <p class="hint" id="emailHint">We'll send your order confirmation here.</p>
+                  <p class="field-error" data-error-for="email"></p>
+                </div>
+                <div class="field">
+                  <label for="phone">Phone number</label>
+                  <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="phoneHint">
+                  <p class="hint" id="phoneHint">UK number, in case the courier needs to contact you.</p>
+                  <p class="field-error" data-error-for="phone"></p>
+                </div>
+              </div>
+
+              <fieldset class="field">
+                <legend>Delivery options</legend>
+                <div class="option-cards" id="shippingOptions"></div>
+                <p class="field-error" data-error-for="shipping"></p>
+              </fieldset>
+
+              <div class="co-step__actions">
+                <button type="button" class="pill-btn pill-btn--lg" data-next="2">Continue to payment</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- 2. Payment -->
+          <section class="co-step" data-panel="2" aria-labelledby="paymentTitle">
+            <header class="co-step__head">
+              <h2 id="paymentTitle" tabindex="-1"><span class="co-step__num" aria-hidden="true">2</span> Payment</h2>
+              <button type="button" class="text-btn text-btn--underline co-step__edit" data-back="2" aria-label="Edit payment details">Edit</button>
+            </header>
+            <div class="co-step__summary" id="summary2"></div>
+
+            <div class="co-step__body">
+              <div class="alert alert--info">
+                <strong>Demo checkout. No payment is taken.</strong>
+                Please don't enter a real card. Use the test card <code>4242 4242 4242 4242</code>, any future expiry date and any 3-digit code.
+              </div>
+
+              <div class="field">
+                <label for="cardName">Name on card</label>
+                <input id="cardName" name="cardName" type="text" autocomplete="off" maxlength="60">
+                <p class="field-error" data-error-for="cardName"></p>
+              </div>
+
+              <div class="field">
+                <label for="cardNumber">Card number</label>
+                <div class="input-icon">
+                  <input id="cardNumber" name="cardNumber" type="text" inputmode="numeric" autocomplete="off" maxlength="23" placeholder="1234 5678 9012 3456">
+                  <span class="card-brand" id="cardBrand" aria-live="polite"></span>
+                </div>
+                <p class="field-error" data-error-for="cardNumber"></p>
+              </div>
+
+              <div class="form__row">
+                <div class="field">
+                  <label for="expiry">Expiry date</label>
+                  <input id="expiry" name="expiry" type="text" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="MM/YY">
+                  <p class="field-error" data-error-for="expiry"></p>
+                </div>
+                <div class="field">
+                  <label for="cvv">Security code</label>
+                  <input id="cvv" name="cvv" type="password" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="CVV" aria-describedby="cvvHint">
+                  <p class="hint" id="cvvHint">3 digits on the back (4 on the front for Amex).</p>
+                  <p class="field-error" data-error-for="cvv"></p>
+                </div>
+              </div>
+
+              <label class="check">
+                <input type="checkbox" id="sameAddress" name="sameAddress" checked>
+                <span>Billing address is the same as delivery address</span>
+              </label>
+
+              <div class="billing" id="billingFields" hidden>
+                <div class="field">
+                  <label for="billAddress">Billing address</label>
+                  <input id="billAddress" name="billAddress" type="text" autocomplete="off" maxlength="80">
+                  <p class="field-error" data-error-for="billAddress"></p>
+                </div>
+                <div class="field">
+                  <label for="billPostcode">Billing postcode</label>
+                  <input id="billPostcode" name="billPostcode" type="text" autocomplete="off" maxlength="8" class="input--upper">
+                  <p class="field-error" data-error-for="billPostcode"></p>
+                </div>
+              </div>
+
+              <div class="co-step__actions">
+                <button type="button" class="pill-btn pill-btn--lg" data-next="3">Review order</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- 3. Review and place order -->
+          <section class="co-step" data-panel="3" aria-labelledby="reviewTitle">
+            <header class="co-step__head">
+              <h2 id="reviewTitle" tabindex="-1"><span class="co-step__num" aria-hidden="true">3</span> Review and pay</h2>
+            </header>
+
+            <div class="co-step__body">
+              <p id="reviewDelivery" class="co-review__line"></p>
+
+              <label class="check field">
+                <input type="checkbox" name="terms" id="terms">
+                <span>I agree to the terms of sale and the 30-day returns policy</span>
+              </label>
+              <p class="field-error" data-error-for="terms"></p>
+
+              <label class="check">
+                <input type="checkbox" name="marketing" id="marketing">
+                <span>Email me about new releases and offers <span class="optional">(optional)</span></span>
+              </label>
+
+              <div class="co-step__actions">
+                <button type="submit" class="pill-btn pill-btn--lg" id="placeOrder">Place order</button>
+              </div>
+            </div>
+          </section>
+        </form>
+
+        <!-- Order summary -->
+        <aside class="co-summary" aria-labelledby="summaryTitle">
+          <h2 id="summaryTitle">Order summary</h2>
+
+          <dl class="totals">
+            <div><dt>Subtotal</dt><dd id="tSubtotal"></dd></div>
+            <div id="tDiscountRow" hidden><dt>Discount <span id="tPromoName"></span></dt><dd id="tDiscount"></dd></div>
+            <div><dt>Delivery</dt><dd id="tShipping"></dd></div>
+            <div class="totals__grand"><dt>Total</dt><dd id="tTotal"></dd></div>
+          </dl>
+
+          <details class="promo-acc" id="promoAcc">
+            <summary>Do you have a promo code?</summary>
+            <form class="promo-form" id="promoForm" novalidate>
+              <div class="field">
+                <label for="promoCode" class="sr-only">Promo code</label>
+                <div class="promo-form__row">
+                  <input id="promoCode" name="promo" type="text" class="input--upper" maxlength="12" autocomplete="off" placeholder="Promo code">
+                  <button type="submit" class="pill-btn pill-btn--outline">Apply</button>
+                </div>
+                <p class="field-error" data-error-for="promo"></p>
+              </div>
+            </form>
+          </details>
+          <p class="promo-applied" id="promoApplied" hidden></p>
+
+          <div class="co-summary__bag">
+            <div class="co-summary__bag-head">
+              <h3 id="arrivesBy"></h3>
+              <a href="cart.html" class="text-btn text-btn--underline">Edit bag</a>
+            </div>
+            <ul class="summary__items" id="summaryItems"></ul>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Confirmation -->
+      <section class="confirmation" id="confirmation" hidden tabindex="-1" aria-labelledby="confirmTitle">
+        <div class="confirmation__icon" aria-hidden="true">✓</div>
+        <h2 id="confirmTitle">Thanks, your order is confirmed!</h2>
+        <p>Order number <strong id="cNumber"></strong>. A confirmation has been sent to <strong id="cEmail"></strong>.</p>
+        <p>Estimated delivery: <strong id="cDelivery"></strong></p>
+        <div class="confirmation__grid">
+          <div>
+            <h3>Delivering to</h3>
+            <address id="cAddress"></address>
+          </div>
+          <div>
+            <h3>Payment</h3>
+            <p id="cPayment"></p>
+          </div>
+        </div>
+        <ul class="summary__items summary__items--confirm" id="cItems"></ul>
+        <dl class="totals totals--confirm" id="cTotals"></dl>
+        <div class="confirmation__actions">
+          <a class="pill-btn" href="index.html#shop">Continue shopping</a>
+          <button type="button" class="pill-btn pill-btn--outline" id="printReceipt">Print receipt</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/shoe.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/checkout.js"></script>
+</body>
+</html>

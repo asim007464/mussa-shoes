@@ -1,0 +1,222 @@
+ ===== Benefits strip =====
+    <section class="perks" aria-label="Why shop with us">
+      <div class="container perks__grid">
+        <div class="perk reveal">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>
+          <div><strong>Free delivery</strong><span>On orders over £50</span></div>
+        </div>
+        <div class="perk reveal">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.6"/><path d="M4 4v4h4"/></svg>
+          <div><strong>30-day returns</strong><span>No questions asked</span></div>
+        </div>
+        <div class="perk reveal">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>
+          <div><strong>Secure checkout</strong><span>Encrypted payments</span></div>
+        </div>
+        <div class="perk reveal">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.7 1.5 6.8L12 17l-6.1 3.5 1.5-6.8L2.2 9l6.9-.7z"/></svg>
+          <div><strong>Rated 4.8 / 5</strong><span>From 12,000+ reviews</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Categories ===== -->
+    <section class="section" id="categories">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow">Find your fit</span>
+          <h2>Shop by category</h2>
+        </div>
+        <div class="categories" id="categoryGrid"></div>
+      </div>
+    </section>
+
+    <!-- ===== Products ===== -->
+    <section class="section section--alt" id="shop">
+      <div class="container">
+        <div class="section__head section__head--row reveal">
+          <div>
+            <span class="eyebrow">Trending now</span>
+            <h2>Featured shoes</h2>
+          </div>
+          <div class="toolbar">
+            <div class="chips" id="filterChips" role="group" aria-label="Filter by category"></div>
+            <label class="sort">
+              <span class="sr-only">Sort products</span>
+              <select id="sortSelect">
+                <option value="featured">Featured</option>
+                <option value="price-asc">Price: low to high</option>
+                <option value="price-desc">Price: high to low</option>
+                <option value="rating">Top rated</option>
+                <option value="name">Name A–Z</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <p class="result-count" id="resultCount" aria-live="polite"></p>
+        <div class="product-grid" id="productGrid"></div>
+        <div class="empty-state" id="emptyState" hidden>
+          <p>No shoes match your search.</p>
+          <button class="btn btn--ghost btn--sm" id="clearFilters" type="button">Clear filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Deal of the week ===== -->
+    <section class="section" id="deals">
+      <div class="container">
+        <div class="deal reveal">
+          <div class="deal__content">
+            <span class="eyebrow eyebrow--light">Deal of the week</span>
+            <h2>Summit Trek: <span>£20 off</span></h2>
+            <p>A waterproof trail shoe with a grippy outsole. The offer ends when the timer hits zero.</p>
+            <div class="countdown" id="countdown" aria-live="off">
+              <div><strong data-unit="days">00</strong><span>Days</span></div>
+              <div><strong data-unit="hours">00</strong><span>Hours</span></div>
+              <div><strong data-unit="minutes">00</strong><span>Mins</span></div>
+              <div><strong data-unit="seconds">00</strong><span>Secs</span></div>
+            </div>
+            <button class="btn btn--light" id="dealBtn" type="button">Grab the deal</button>
+          </div>
+          <div class="deal__visual" id="dealShoe"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Testimonials ===== -->
+    <section class="section section--alt" id="reviews">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow">Loved by runners &amp; walkers</span>
+          <h2>What our customers say</h2>
+        </div>
+        <div class="slider reveal" id="slider" aria-roledescription="carousel" aria-label="Customer reviews">
+          <div class="slider__viewport">
+            <div class="slider__track" id="sliderTrack"></div>
+          </div>
+          <div class="slider__controls">
+            <button class="icon-btn" id="prevSlide" aria-label="Previous review">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
+            </button>
+            <div class="slider__dots" id="sliderDots"></div>
+            <button class="icon-btn" id="nextSlide" aria-label="Next review">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Newsletter ===== -->
+    <section class="section">
+      <div class="container">
+        <div class="newsletter reveal">
+          <div>
+            <h2>Get 10% off your first order</h2>
+            <p>Join the StrideLab club for early access to drops and member-only offers.</p>
+          </div>
+          <form class="newsletter__form" id="newsletterForm" novalidate>
+            <label for="email" class="sr-only">Email address</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required>
+            <button class="btn btn--primary" type="submit">Subscribe</button>
+            <p class="form-msg" id="formMsg" role="status"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div>
+        <a class="logo" href="#home">Stride<span>Lab</span></a>
+        <p class="footer__about">Performance and lifestyle shoes designed for every step. A Web Innovations student project.</p>
+      </div>
+      <div>
+        <h3>Shop</h3>
+        <ul>
+          <li><a href="#shop" data-filter-link="running">Running</a></li>
+          <li><a href="#shop" data-filter-link="lifestyle">Lifestyle</a></li>
+          <li><a href="#shop" data-filter-link="basketball">Basketball</a></li>
+          <li><a href="#shop" data-filter-link="hiking">Hiking</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Help</h3>
+        <ul>
+          <li><a href="#home">Delivery</a></li>
+          <li><a href="#home">Returns</a></li>
+          <li><a href="#home">Size guide</a></li>
+          <li><a href="#home">Contact us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Company</h3>
+        <ul>
+          <li><a href="#home">About</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#home">Sustainability</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <p>&copy; <span id="year"></span> StrideLab. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- ===== Cart drawer ===== -->
+  <div class="overlay" id="overlay" hidden></div>
+  <aside class="drawer" id="cartDrawer" aria-label="Shopping bag" aria-hidden="true" tabindex="-1">
+    <div class="drawer__head">
+      <h2>Your bag <span id="drawerCount"></span></h2>
+      <button class="icon-btn" id="closeCart" aria-label="Close shopping bag">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="shipping-bar">
+      <p id="shippingMsg"></p>
+      <div class="shipping-bar__track"><div class="shipping-bar__fill" id="shippingFill"></div></div>
+    </div>
+    <ul class="drawer__items" id="cartItems"></ul>
+    <div class="drawer__empty" id="cartEmpty">
+      <p>Your bag is empty.</p>
+      <a href="#shop" class="btn btn--primary btn--sm" id="startShopping">Start shopping</a>
+    </div>
+    <div class="drawer__foot">
+      <div class="drawer__total"><span>Subtotal</span><strong id="cartSubtotal">£0.00</strong></div>
+      <button class="btn btn--primary btn--block" id="checkoutBtn" type="button">Checkout</button>
+    </div>
+  </aside>
+
+  <!-- ===== Quick view ===== -->
+  <dialog class="modal" id="quickView" aria-labelledby="qvName">
+    <button class="icon-btn modal__close" id="closeQuickView" aria-label="Close">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <div class="modal__grid">
+      <div class="modal__visual" id="qvVisual"></div>
+      <div class="modal__info">
+        <span class="eyebrow" id="qvCategory"></span>
+        <h2 id="qvName"></h2>
+        <div class="rating" id="qvRating"></div>
+        <div class="price-row" id="qvPrice"></div>
+        <p id="qvDesc"></p>
+        <h3 class="opt-label">Colourway: <span id="qvColourName"></span></h3>
+        <div class="colourways" id="qvColourways"></div>
+        <h3 class="opt-label">Size (UK)</h3>
+        <div class="sizes" id="qvSizes" role="radiogroup" aria-label="Size"></div>
+        <p class="size-error" id="qvSizeError" role="alert"></p>
+        <div class="qv-actions">
+          <div class="qty" aria-label="Quantity">
+            <button type="button" id="qvMinus" aria-label="Decrease quantity">−</button>
+            <span id="qvQty">1</span>
+            <button type="button" id="qvPlus" aria-label="Increase quantity">+</button>
+          </div>
+          <button class="btn btn--primary" id="qvAdd" type="button">Add to bag</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>

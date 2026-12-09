@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Product details, sizes and customer reviews at Mussa Shoes.">
+  <title>Product | Mussa Shoes</title>
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script>
+    (function () {
+      var t; try { t = JSON.parse(localStorage.getItem('stridelab-theme')); } catch (e) {}
+      document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    })();
+  </script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main id="main" class="page page--pdp">
+    <!-- Shown when the ?id= in the URL does not match a product -->
+    <section class="container not-found" id="productNotFound" hidden>
+      <h1>Sorry, we couldn't find that shoe</h1>
+      <p>The link may be out of date, or the product is no longer available.</p>
+      <a class="pill-btn" href="index.html#shop">Browse all shoes</a>
+    </section>
+
+    <div class="container" id="productView">
+      <section class="pdp">
+        <!-- Name and price (shown above the photos on mobile, like Nike) -->
+        <header class="pdp__head">
+          <h1 id="pName"></h1>
+          <p class="pdp__subtitle" id="pSubtitle"></p>
+          <div class="pdp__price" id="pPrice"></div>
+        </header>
+
+        <!-- Gallery: thumbnail strip + large image with arrows -->
+        <div class="pdp__media">
+          <div class="pdp__thumbs" id="thumbs" role="tablist" aria-label="Product images"></div>
+          <div class="pdp__stage" id="stage" aria-roledescription="carousel" aria-label="Product images">
+            <div class="pdp__stage-img" id="stageImg" aria-live="polite"></div>
+            <span class="pdp__badge" id="pBadge" hidden></span>
+            <div class="pdp__arrows">
+              <button type="button" class="round-btn" id="prevImg" aria-label="Previous image">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+              </button>
+              <button type="button" class="round-btn" id="nextImg" aria-label="Next image">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+              </button>
+            </div>
+            <p class="pdp__counter" id="imgCounter" aria-hidden="true"></p>
+          </div>
+        </div>
+
+        <!-- Buying options -->
+        <div class="pdp__buy">
+          <a href="#reviewsAcc" class="pdp__rating" id="pRating"></a>
+
+          <fieldset class="pdp__colours">
+            <legend class="sr-only">Colour</legend>
+            <div class="colour-tiles" id="pColourways"></div>
+          </fieldset>
+
+          <form id="buyForm" novalidate>
+            <fieldset class="field size-picker">
+              <div class="size-picker__head">
+                <legend>Select size</legend>
+                <button type="button" class="text-btn" id="openSizeGuide">Size guide</button>
+              </div>
+              <div class="size-grid" id="pSizes"></div>
+              <p class="field-error" data-error-for="size"></p>
+            </fieldset>
+            <p class="stock-msg" id="stockMsg" aria-live="polite"></p>
+
+            <div class="pdp__ctas">
+              <button type="submit" class="pill-btn pill-btn--lg" id="addToBag" data-keeps-added>Add to bag</button>
+              <button type="button" class="pill-btn pill-btn--outline pill-btn--lg" id="wishToggle" aria-pressed="false">
+                <span id="wishLabel">Favourite</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.5-9.3C1.1 8.3 3.3 4.5 7 4.5c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.7 0 5.9 3.8 4.5 7.2C19.5 16.4 12 21 12 21z"/></svg>
+              </button>
+            </div>
+          </form>
+
+          <div class="pdp__ship">
+            <p><strong>Delivery</strong></p>
+            <p id="deliveryEstimate"></p>
+          </div>
+
+          <p class="pdp__desc" id="pDesc"></p>
+          <ul class="pdp__facts" id="pFacts"></ul>
+          <button type="button" class="text-btn text-btn--underline" id="openDetails">View product details</button>
+
+          <!-- Accordions -->
+          <div class="accordion">
+            <details class="accordion__item">
+              <summary>Size &amp; fit</summary>
+              <div class="accordion__body">
+                <ul class="dot-list">
+                  <li>Fits true to size. We recommend ordering your usual size.</li>
+                  <li>If you are between sizes, go up half a size.</li>
+                </ul>
+                <label class="size-finder">
+                  <span>Find your size: foot length (cm)</span>
+                  <input type="number" id="footLength" min="20" max="32" step="0.1" placeholder="e.g. 26.5" inputmode="decimal">
+                </label>
+                <p class="size-finder__result" id="sizeResult" aria-live="polite"></p>
+                <button type="button" class="text-btn text-btn--underline" data-open-size-guide>Full size guide</button>
+              </div>
+            </details>
+
+            <details class="accordion__item">
+              <summary>Free delivery and returns</summary>
+              <div class="accordion__body">
+                <p>Free standard delivery on orders over <span id="freeOver"></span>.</p>
+                <ul class="dot-list">
+                  <li>Standard delivery: 3–5 working days</li>
+                  <li>Express delivery: 1–2 working days</li>
+                  <li>Next working day: order before 2pm</li>
+                </ul>
+                <p>Changed your mind? You can return unworn shoes for free within 30 days.</p>
+              </div>
+            </details>
+
+            <details class="accordion__item" id="reviewsAcc">
+              <summary><span>Reviews <span id="reviewCount"></span></span><span id="reviewStars"></span></summary>
+              <div class="accordion__body">
+                <div class="reviews__summary">
+                  <div class="reviews__score"><strong id="avgScore"></strong><span id="avgStars"></span><small id="avgCount"></small></div>
+                  <ul class="reviews__bars" id="ratingBars"></ul>
+                </div>
+                <div class="reviews__toolbar">
+                  <button type="button" class="text-btn text-btn--underline" id="openReview">Write a review</button>
+                  <label>
+                    <span class="sr-only">Sort reviews</span>
+                    <select id="reviewSort">
+                      <option value="newest">Newest</option>
+                      <option value="highest">Highest rated</option>
+                      <option value="lowest">Lowest rated</option>
+                    </select>
+                  </label>
+                </div>
+                <ul class="reviews__list" id="reviewList"></ul>
+              </div>
+            </details>
+
+            <details class="accordion__item">
+              <summary>Product information</summary>
+              <div class="accordion__body">
+                <table class="spec-table" id="specTable"></table>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="shelf" aria-labelledby="relatedTitle">
+        <div class="shelf__head">
+          <h2 id="relatedTitle">You might also like</h2>
+          <div class="shelf__arrows">
+            <button type="button" class="round-btn round-btn--grey" data-shelf="relatedGrid" data-dir="-1" aria-label="Scroll left">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <button type="button" class="round-btn round-btn--grey" data-shelf="relatedGrid" data-dir="1" aria-label="Scroll right">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="shelf__track" id="relatedGrid"></div>
+      </section>
+
+      <section class="shelf" aria-labelledby="recentTitle" id="recentSection" hidden>
+        <div class="shelf__head"><h2 id="recentTitle">Recently viewed</h2></div>
+        <div class="shelf__track" id="recentGrid"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Size guide -->
+  <dialog class="modal modal--sm" id="sizeGuide" aria-labelledby="sizeGuideTitle">
+    <button class="icon-btn modal__close" data-close aria-label="Close size guide">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <div class="modal__body">
+      <h2 id="sizeGuideTitle">Size guide</h2>
+      <p>Measure your foot from heel to longest toe, then find your size below.</p>
+      <table class="spec-table spec-table--grid" id="sizeTable"></table>
+    </div>
+  </dialog>
+
+  <!-- Product details -->
+  <dialog class="modal modal--md" id="detailsDialog" aria-labelledby="detailsTitle">
+    <button class="icon-btn modal__close" data-close aria-label="Close product details">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <div class="modal__body">
+      <div class="details-head" id="detailsHead"></div>
+      <h2 id="detailsTitle" class="sr-only">Product details</h2>
+      <div id="detailsContent"></div>
+    </div>
+  </dialog>
+
+  <!-- Write a review (validated form) -->
+  <dialog class="modal modal--md" id="reviewDialog" aria-labelledby="reviewTitle">
+    <button class="icon-btn modal__close" data-close aria-label="Close review form">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <div class="modal__body">
+      <form class="form" id="reviewForm" novalidate>
+        <h2 id="reviewTitle">Write a review</h2>
+        <p class="form__intro" id="reviewFor"></p>
+
+        <fieldset class="field">
+          <legend>Overall rating <span class="req">*</span></legend>
+          <div class="star-input" id="starInput">
+            <input type="radio" id="star5" name="rating" value="5"><label for="star5" title="5 stars">★<span class="sr-only">5 stars</span></label>
+            <input type="radio" id="star4" name="rating" value="4"><label for="star4" title="4 stars">★<span class="sr-only">4 stars</span></label>
+            <input type="radio" id="star3" name="rating" value="3"><label for="star3" title="3 stars">★<span class="sr-only">3 stars</span></label>
+            <input type="radio" id="star2" name="rating" value="2"><label for="star2" title="2 stars">★<span class="sr-only">2 stars</span></label>
+            <input type="radio" id="star1" name="rating" value="1"><label for="star1" title="1 star">★<span class="sr-only">1 star</span></label>
+          </div>
+          <p class="field-error" data-error-for="rating"></p>
+        </fieldset>
+
+        <div class="form__row">
+          <div class="field">
+            <label for="rvName">Display name <span class="req">*</span></label>
+            <input id="rvName" name="name" type="text" autocomplete="nickname" maxlength="40">
+            <p class="field-error" data-error-for="name"></p>
+          </div>
+          <div class="field">
+            <label for="rvEmail">Email <span class="req">*</span></label>
+            <input id="rvEmail" name="email" type="email" autocomplete="email" aria-describedby="rvEmailHint">
+            <p class="hint" id="rvEmailHint">Never shown on the site.</p>
+            <p class="field-error" data-error-for="email"></p>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="rvTitle">Review title <span class="req">*</span></label>
+          <input id="rvTitle" name="title" type="text" maxlength="60" placeholder="Sum it up in a few words">
+          <p class="field-error" data-error-for="title"></p>
+        </div>
+
+        <div class="field">
+          <label for="rvText">Your review <span class="req">*</span></label>
+          <textarea id="rvText" name="text" rows="5" placeholder="How do they fit? How comfortable are they?"></textarea>
+          <div class="field__meta">
+            <p class="field-error" data-error-for="text"></p>
+            <span class="char-count" id="rvCount" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <button type="submit" class="pill-btn pill-btn--lg">Submit review</button>
+      </form>
+    </div>
+  </dialog>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/shoe.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/product.js"></script>
+</body>
+</html>
